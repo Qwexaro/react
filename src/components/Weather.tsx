@@ -4,13 +4,13 @@ import type { WeatherData } from "../context/interfaces/Weather.Data.js";
 
 function Weather(): React.JSX.Element {
 
-    const [city, setCity] = useState("");
+    const [city, setCity] = useState<string>("");
 
     const [weather, setWeather] = useState<WeatherData | null>(null);
 
-    const [error, setError] = useState("");
+    const [error, setError] = useState<string>("");
 
-    const [loading, setLoading] = useState(false);
+    const [loading, setLoading] = useState<boolean>(false);
 
     const getWeather = async (e: React.FormEvent<HTMLFormElement>): Promise<void> => {
 
