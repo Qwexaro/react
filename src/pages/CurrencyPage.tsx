@@ -2,6 +2,12 @@ import { useEffect, useState } from "react";
 import type { DisplayCurrency } from "../context/interfaces/Display.Currency.js";
 import type { CBRResponse } from "../context/interfaces/CBR.Response.js";
 
+declare global {
+    interface Window {
+        CBR_XML_Daily_Ru?: (data: CBRResponse) => void;
+    }
+}
+
 function CurrencyPage(): React.JSX.Element {
     const [currencies, setCurrencies] = useState<DisplayCurrency[]>([]);
     const [date, setDate] = useState<string>("");
@@ -9,23 +15,13 @@ function CurrencyPage(): React.JSX.Element {
     const [error, setError] = useState<string>("");
 
     useEffect(() => {
-        async function getCurrencies(): Promise<void> {
+        window.CBR_XML_Daily_Ru = (data: CBRResponse) => {
             try {
-                const response = await fetch(
-                    "https://cbr-xml-daily.ru/daily_json.js"
-                );
-
-                if (!response.ok) {
-                    throw new Error("Ошибка получения курсов валют");
-                }
-
-                const data: CBRResponse = await response.json();
                 const codes = ["USD", "EUR", "GBP", "CNY"] as const;
                 const result: DisplayCurrency[] = [];
 
                 for (const code of codes) {
                     const currency = data.Valute[code];
-
                     if (currency) {
                         result.push({
                             code: currency.CharCode,
@@ -38,15 +34,30 @@ function CurrencyPage(): React.JSX.Element {
 
                 setCurrencies(result);
                 setDate(data.Date);
+                setError("");
             } catch (err) {
-                setError("Не удалось загрузить курсы валют");
+                setError("Ошибка при обработке данных валют");
                 console.error(err);
             } finally {
                 setLoading(false);
             }
-        }
+        };
 
-        getCurrencies();
+        const script = document.createElement("script");
+        script.src = "https://cbr-xml-daily.ru/daily_json.js";
+        script.async = true;
+
+        script.onerror = () => {
+            setError("Не удалось загрузить курсы валют (ошибка сети)");
+            setLoading(false);
+        };
+
+        document.body.appendChild(script);
+
+        return () => {
+            document.body.removeChild(script);
+            delete window.CBR_XML_Daily_Ru;
+        };
     }, []);
 
     return (
@@ -55,7 +66,7 @@ function CurrencyPage(): React.JSX.Element {
 
             {loading && <p>Загрузка курсов...</p>}
 
-            {error && <p>{error}</p>}
+            {error && <p style={{ color: "red" }}>{error}</p>}
 
             {!loading && !error && (
                 <>
