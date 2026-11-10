@@ -31,6 +31,10 @@ function Header(): React.JSX.Element {
       <Link to={"/weather"}>
         Weather
       </Link>
+
+      <Link to={"/currency"}>
+        Currency
+      </Link>
     </nav>
   </header>
   );

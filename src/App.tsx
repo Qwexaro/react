@@ -10,6 +10,7 @@ import { PostsProvider } from './context/Posts.Context.js';
 import { UserProvider } from './context/User.Context.js';
 import { ThemeProvider, useTheme } from './context/Theme.Context.js';
 import WeatherPage from './pages/Weather.Page.js';
+import CurrencyPage from './pages/CurrencyPage.js';
 
 function AppContent(): React.JSX.Element {
 
@@ -25,6 +26,7 @@ function AppContent(): React.JSX.Element {
           <Route path='/settings' element={<Settings />} />
           <Route path='/about' element={<About />} />
           <Route path='/weather' element={<WeatherPage />} />
+          <Route path='/currency' element={<CurrencyPage />}/>
         </Routes>
       </main>
     </div>
