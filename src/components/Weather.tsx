@@ -1,19 +1,20 @@
 import type React from "react";
 import { useState } from "react";
+import type { WeatherData } from "../context/interfaces/Weather.Data.js";
 
 function Weather(): React.JSX.Element {
 
     const [city, setCity] = useState("");
 
-    const [weather, setWeather] = useState(null);
+    const [weather, setWeather] = useState<WeatherData | null>(null);
 
     const [error, setError] = useState("");
 
     const [loading, setLoading] = useState(false);
 
-    let getWeather = async (): Promise<void> => {
+    const getWeather = async (e: React.FormEvent<HTMLFormElement>): Promise<void> => {
 
-        event?.preventDefault;
+        e.preventDefault();
 
         if (!city.trim()) return;
 
@@ -24,69 +25,80 @@ function Weather(): React.JSX.Element {
         setWeather(null);
 
         try {
-            
-            const response = await fetch("https://open-meteo.com/v1/serch?name=Berlin&count10&languageen&format=json");
 
-            const data = await response.json();
-
-            if(!data.result?.length) throw new Error("Город не найден");
-
-            const place = data.results[0];
-
-            const responseWeather = await fetch(
-                `https://api.open-meteo.com/v1/forecast?latitude=52.52&longitude=13.41&hourly=temperature_2m`
+            const geoResponse = await fetch(
+                `https://open-meteo.com{encodeURIComponent(city)}&count=1&language=ru&format=json`
             );
 
-            if(!responseWeather.ok) throw new Error("Ошибка загрузки погоды");
+            if (!geoResponse.ok) throw new Error("Ошибка сети при поиске города");
+
+            const geoData = await geoResponse.json();
+
+            if (!geoData.results || geoData.results.length === 0) throw new Error("Город не найден");
+
+            const place = geoData.results[0];
+
+            const weatherResponse = await fetch(
+                `https://open-meteo.com{place.latitude}&longitude=${place.longitude}&current=temperature_2m,relative_humidity_2m,wind_speed_10m`
+            );
+
+            if (!weatherResponse.ok) throw new Error("Ошибка загрузки погоды");
+
+            const weatherData = await weatherResponse.json();
 
             setWeather({
-                
+
                 city: place.name,
 
-                temperature: result.current.temperature_2m,
+                temperature: weatherData.current.temperature_2m,
 
-                humidity: result.current.relative_humidity_2m,
+                humidity: weatherData.current.relative_humidity_2m,
 
-                wind: resumeToPipeableStream.current.wind_speed_10m,
+                wind: weatherData.current.wind_speed_10m,
 
             });
 
-        }
+        } catch (err) {
 
-        catch (err) {
-            
-            setError(err.message || "Не удалось загрузить погоду")
-        
-        }
+            if (err instanceof Error) setError(err.message);
 
-        finally {
-        
+            else setError("Не удалось загрузить погоду");
+
+        } finally {
+
             setLoading(false);
-        
+
         }
 
-    }
+    };
 
     return (
         <section className="weather">
             <h2>Погода</h2>
 
             <form onSubmit={getWeather}>
-                <input value={city} onChange={(e) => setCity(e.target.value)} placeholder="Введите город" />
-                <button disabled={loading}>{loading ? "Загрузка" : "Узнать погоду"}</button>
+                <input
+                    value={city}
+                    onChange={(e) => setCity(e.target.value)}
+                    placeholder="Введите город"
+                />
+                <button disabled={loading}>
+                    {loading ? "Загрузка..." : "Узнать погоду"}
+                </button>
             </form>
 
-            {error && <p>{error}</p>}
+            {error && <p style={{ color: "red" }}>{error}</p>}
 
-            {weather && (<div>
-                <h3>{weather.city}</h3>
-                <p>{weather.temperature}</p>
-                <p>{weather.humidity}</p>
-                <p>{weather.wind}</p>
-            </div>)}
+            {weather && (
+                <div>
+                    <h3>{weather.city}</h3>
+                    <p>Температура: {weather.temperature}°C</p>
+                    <p>Влажность: {weather.humidity}%</p>
+                    <p>Ветер: {weather.wind} м/с</p>
+                </div>
+            )}
         </section>
     );
-
 }
 
 export default Weather;
