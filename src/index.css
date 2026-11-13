@@ -228,3 +228,233 @@ main {
   color: #f2f3f5;
   border: 1px solid #555;
 }
+
+
+/* ================= SETTINGS PAGE ================= */
+
+.settings-page .page-title {
+  margin: 0 0 24px;
+  font-size: 28px;
+}
+
+.settings-section {
+  background: #ffffff;
+  border-radius: 20px;
+  padding: 25px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+  margin-bottom: 24px;
+  transition: background-color 0.2s, box-shadow 0.2s;
+}
+
+.settings-section h3 {
+  margin: 0 0 6px;
+  font-size: 18px;
+}
+
+.settings-hint {
+  margin: 6px 0 0;
+  font-size: 14px;
+  color: #6b7280;
+}
+
+/* Поле имени пользователя */
+.settings-field {
+  display: flex;
+  flex-direction: column;
+  padding-bottom: 24px;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.settings-field label {
+  font-size: 15px;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.settings-field input[type="text"] {
+  width: 100%;
+  font-family: inherit;
+  font-size: 15px;
+  padding: 12px 16px;
+  border: 1px solid #d1d5db;
+  border-radius: 10px;
+  background-color: #f9fafb;
+  color: #111827;
+  outline: none;
+  transition: all 0.2s ease-in-out;
+}
+
+.settings-field input[type="text"]:hover {
+  border-color: #9ca3af;
+}
+
+.settings-field input[type="text"]:focus {
+  background-color: #ffffff;
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.15);
+}
+
+/* Блок аватара */
+.settings-avatar {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding-top: 24px;
+}
+
+.avatar-preview,
+.avatar-placeholder {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.avatar-preview {
+  object-fit: cover;
+  border: 2px solid #e5e7eb;
+}
+
+.avatar-placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #111827;
+  color: #ffffff;
+  font-size: 32px;
+  font-weight: bold;
+}
+
+.avatar-controls {
+  display: flex;
+  flex-direction: column;
+}
+
+.avatar-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.settings-error {
+  margin: 10px 0 0;
+  font-size: 14px;
+  color: #ef4444;
+  font-weight: 500;
+}
+
+/* Блок переключения темы */
+.theme-section {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+}
+
+/* Кнопки настроек */
+.btn-primary,
+.btn-secondary,
+.btn-danger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 18px;
+  font-size: 14px;
+  font-weight: 600;
+  border-radius: 10px;
+  border: none;
+  cursor: pointer;
+  transition: all 0.2s ease-in-out;
+}
+
+.btn-primary {
+  background: #3b82f6;
+  color: #ffffff;
+  box-shadow: 0 4px 6px -1px rgba(59, 130, 246, 0.2);
+}
+
+.btn-primary:hover {
+  background: #2563eb;
+  transform: translateY(-1px);
+}
+
+.btn-secondary {
+  background: #e5e7eb;
+  color: #111827;
+}
+
+.btn-secondary:hover {
+  background: #d1d5db;
+  transform: translateY(-1px);
+}
+
+.btn-danger {
+  background: #fee2e2;
+  color: #dc2626;
+}
+
+.btn-danger:hover {
+  background: #fecaca;
+}
+
+/* ================= DARK THEME OVERRIDES ================= */
+
+.app.theme-dark .settings-section {
+  background-color: #1f2937;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+}
+
+.app.theme-dark .settings-field {
+  border-bottom-color: #374151;
+}
+
+.app.theme-dark .settings-hint {
+  color: #9ca3af;
+}
+
+.app.theme-dark .settings-field input[type="text"] {
+  background-color: #111827;
+  color: #f9fafb;
+  border-color: #374151;
+}
+
+.app.theme-dark .settings-field input[type="text"]:focus {
+  border-color: #3b82f6;
+}
+
+.app.theme-dark .avatar-placeholder {
+  background: #374151;
+}
+
+.app.theme-dark .avatar-preview {
+  border-color: #374151;
+}
+
+.app.theme-dark .btn-secondary {
+  background: #374151;
+  color: #f9fafb;
+}
+
+.app.theme-dark .btn-secondary:hover {
+  background: #4b5563;
+}
+
+.app.theme-dark .btn-danger {
+  background: rgba(239, 68, 68, 0.15);
+  color: #f87171;
+}
+
+.app.theme-dark .btn-danger:hover {
+  background: rgba(239, 68, 68, 0.25);
+}
+
+/* Адаптив для узких экранов */
+@media (max-width: 520px) {
+
+  .settings-avatar,
+  .theme-section {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
