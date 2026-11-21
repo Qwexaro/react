@@ -4,30 +4,49 @@
 
 body {
   margin: 0;
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, Helvetica, sans-serif;
   background: #f2f3f5;
+  color: #111827;
+  -webkit-font-smoothing: antialiased;
 }
 
-button {
+button,
+input,
+textarea,
+select {
   font-family: inherit;
 }
 
 .app {
   min-height: 100vh;
+  transition: background-color 0.25s ease, color 0.25s ease;
 }
 
-/* HEADER */
+.app.theme-light {
+  background-color: #f2f3f5;
+  color: #111827;
+}
+
+.app.theme-dark {
+  background-color: #111827;
+  color: #f9fafb;
+}
+
+/* ================= HEADER ================= */
 
 .header {
   background: #111827;
-  color: white;
+  color: #ffffff;
   text-align: center;
   padding: 40px 20px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  transition: background-color 0.25s ease, color 0.25s ease;
 }
 
 .header h1 {
   margin: 0 0 10px;
   font-size: 32px;
+  letter-spacing: -0.02em;
 }
 
 .header p {
@@ -36,11 +55,16 @@ button {
 }
 
 .header.theme-light {
-  background-color: #f2f3f5;
-  color: #222;
+  background-color: #ffffff;
+  color: #111827;
+  border-bottom: 1px solid #e5e7eb;
 }
 
-/* MAIN */
+.header.theme-light p {
+  color: #6b7280;
+}
+
+/* ================= MAIN ================= */
 
 main {
   max-width: 700px;
@@ -48,12 +72,19 @@ main {
   padding: 40px 20px;
 }
 
-/* PROFILE */
+/* ================= PROFILE & POSTS ================= */
+
 .profile-card {
-  background: white;
+  background: #ffffff;
   border-radius: 20px;
   padding: 25px;
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+  transition: background-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.app.theme-dark .profile-card {
+  background-color: #1f2937;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
 }
 
 .profile {
@@ -61,7 +92,11 @@ main {
   align-items: center;
   gap: 15px;
   padding-bottom: 25px;
-  border-bottom: 1px solid gainsboro;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.app.theme-dark .profile {
+  border-bottom-color: #374151;
 }
 
 .avatar {
@@ -69,11 +104,17 @@ main {
   height: 55px;
   display: flex;
   align-items: center;
+  justify-content: center;
   background: #111827;
-  color: white;
+  color: #ffffff;
   border-radius: 50%;
   font-size: 24px;
-  font-weight: bold;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.app.theme-dark .avatar {
+  background: #374151;
 }
 
 .profile-info h2 {
@@ -85,10 +126,18 @@ main {
   color: #6b7280;
 }
 
+.app.theme-dark .profile-info p {
+  color: #9ca3af;
+}
+
 /* POST */
 .post {
   padding: 25px 0;
-  border-bottom: 1px solid #7a7f88;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.app.theme-dark .post {
+  border-bottom-color: #374151;
 }
 
 .post:last-child {
@@ -97,19 +146,27 @@ main {
 
 .post h2 {
   margin: 0 0 12px;
-  font-size: 23px;
+  font-size: 22px;
 }
 
 .post-text {
   margin: 0 0 10px;
-  color: darkblue;
+  color: #374151;
   line-height: 1.6;
+}
+
+.app.theme-dark .post-text {
+  color: #d1d5db;
 }
 
 .post-author {
   margin: 0;
-  color: gray;
+  color: #6b7280;
   font-size: 14px;
+}
+
+.app.theme-dark .post-author {
+  color: #9ca3af;
 }
 
 /* ACTIONS */
@@ -121,25 +178,35 @@ main {
 
 .actions button {
   border: none;
-  background: gainsboro;
-  padding: 10px 10px;
+  background: #f3f4f6;
+  color: #111827;
+  padding: 10px 14px;
   border-radius: 10px;
-  font-size: 15px;
+  font-size: 14px;
+  font-weight: 600;
   cursor: pointer;
-  transition: 0.2s;
+  transition: all 0.2s ease;
 }
 
 .actions button:hover {
-  background: gray;
-  transform: translateY(-2px);
+  background: #e5e7eb;
+  transform: translateY(-1px);
 }
 
 .actions button:active {
   transform: translateY(0);
 }
 
+.app.theme-dark .actions button {
+  background: #374151;
+  color: #f9fafb;
+}
 
-/* POST FORM */
+.app.theme-dark .actions button:hover {
+  background: #4b5563;
+}
+
+/* ================= POST FORM ================= */
 
 .post-form {
   display: flex;
@@ -149,10 +216,13 @@ main {
   border-bottom: 1px solid #e5e7eb;
 }
 
+.app.theme-dark .post-form {
+  border-bottom-color: #374151;
+}
+
 .post-form input[type="text"],
 .post-form textarea {
   width: 100%;
-  font-family: inherit;
   font-size: 15px;
   padding: 12px 16px;
   border: 1px solid #d1d5db;
@@ -185,10 +255,22 @@ main {
   resize: vertical;
 }
 
+.app.theme-dark .post-form input[type="text"],
+.app.theme-dark .post-form textarea {
+  background-color: #111827;
+  color: #f9fafb;
+  border-color: #374151;
+}
+
+.app.theme-dark .post-form input[type="text"]:focus,
+.app.theme-dark .post-form textarea:focus {
+  border-color: #3b82f6;
+}
+
 .post-form button[type="submit"] {
   align-self: flex-end;
   background: #3b82f6;
-  color: white;
+  color: #ffffff;
   border: none;
   padding: 12px 24px;
   font-size: 15px;
@@ -210,26 +292,6 @@ main {
   transform: translateY(0);
 }
 
-.app.theme-light {
-  background-color: #f2f3f5;
-  color: #222;
-  transition: all 0.2s;
-}
-
-.app.theme-dark {
-  background-color: #111827;
-  color: #f2f3f5;
-  transition: all 0.2s;
-}
-
-.app.theme-dark input,
-.app.theme-dark textarea {
-  background-color: #111827;
-  color: #f2f3f5;
-  border: 1px solid #555;
-}
-
-
 /* ================= SETTINGS PAGE ================= */
 
 .settings-page .page-title {
@@ -243,7 +305,7 @@ main {
   padding: 25px;
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
   margin-bottom: 24px;
-  transition: background-color 0.2s, box-shadow 0.2s;
+  transition: background-color 0.25s ease, box-shadow 0.25s ease;
 }
 
 .settings-section h3 {
@@ -257,7 +319,6 @@ main {
   color: #6b7280;
 }
 
-/* Поле имени пользователя */
 .settings-field {
   display: flex;
   flex-direction: column;
@@ -273,7 +334,6 @@ main {
 
 .settings-field input[type="text"] {
   width: 100%;
-  font-family: inherit;
   font-size: 15px;
   padding: 12px 16px;
   border: 1px solid #d1d5db;
@@ -294,7 +354,6 @@ main {
   box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.15);
 }
 
-/* Блок аватара */
 .settings-avatar {
   display: flex;
   align-items: center;
@@ -322,7 +381,7 @@ main {
   background: #111827;
   color: #ffffff;
   font-size: 32px;
-  font-weight: bold;
+  font-weight: 700;
 }
 
 .avatar-controls {
@@ -344,7 +403,6 @@ main {
   font-weight: 500;
 }
 
-/* Блок переключения темы */
 .theme-section {
   display: flex;
   justify-content: space-between;
@@ -352,31 +410,44 @@ main {
   gap: 16px;
 }
 
-/* Кнопки настроек */
+/* ================= BUTTONS ================= */
+
 .btn-primary,
 .btn-secondary,
 .btn-danger {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 10px 18px;
+  padding: 11px 20px;
   font-size: 14px;
   font-weight: 600;
   border-radius: 10px;
   border: none;
   cursor: pointer;
   transition: all 0.2s ease-in-out;
+  white-space: nowrap;
 }
 
 .btn-primary {
   background: #3b82f6;
   color: #ffffff;
-  box-shadow: 0 4px 6px -1px rgba(59, 130, 246, 0.2);
+  box-shadow: 0 4px 6px -1px rgba(59, 130, 246, 0.25);
 }
 
-.btn-primary:hover {
+.btn-primary:hover:not(:disabled) {
   background: #2563eb;
   transform: translateY(-1px);
+  box-shadow: 0 6px 12px -2px rgba(59, 130, 246, 0.35);
+}
+
+.btn-primary:active:not(:disabled) {
+  background: #1d4ed8;
+  transform: translateY(0);
+}
+
+.btn-primary:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
 }
 
 .btn-secondary {
@@ -398,8 +469,7 @@ main {
   background: #fecaca;
 }
 
-/* ================= DARK THEME OVERRIDES ================= */
-
+/* DARK THEME OVERRIDES FOR SETTINGS */
 .app.theme-dark .settings-section {
   background-color: #1f2937;
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
@@ -449,12 +519,638 @@ main {
   background: rgba(239, 68, 68, 0.25);
 }
 
-/* Адаптив для узких экранов */
-@media (max-width: 520px) {
+/* ================= WIDGETS: COMMON ================= */
 
-  .settings-avatar,
-  .theme-section {
-    flex-direction: column;
-    align-items: flex-start;
+.widget-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.widget-title {
+  margin: 0;
+  font-size: 28px;
+  letter-spacing: -0.02em;
+}
+
+.widget-subtitle {
+  margin: 6px 0 0;
+  font-size: 14px;
+  color: #6b7280;
+}
+
+.app.theme-dark .widget-subtitle {
+  color: #9ca3af;
+}
+
+.widget-status {
+  text-align: center;
+  padding: 48px 25px;
+  background: #ffffff;
+  border-radius: 20px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+  color: #6b7280;
+  font-size: 15px;
+}
+
+.app.theme-dark .widget-status {
+  background: #1f2937;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+  color: #9ca3af;
+}
+
+.widget-error {
+  padding: 16px 20px;
+  border-radius: 14px;
+  background: #fee2e2;
+  border: 1px solid #fecaca;
+  color: #dc2626;
+  font-size: 14px;
+  font-weight: 500;
+  margin-bottom: 20px;
+}
+
+.app.theme-dark .widget-error {
+  background: rgba(239, 68, 68, 0.15);
+  border-color: rgba(239, 68, 68, 0.3);
+  color: #f87171;
+}
+
+/* ================= WIDGET: CURRENCY ================= */
+.currency-grid {
+display: grid;
+grid-template-columns: repeat(2, 1fr);
+gap: 16px;
+}
+.currency-card {
+background: #ffffff;
+border-radius: 20px;
+padding: 22px 24px;
+box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+border: 1px solid rgba(0, 0, 0, 0.04);
+transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.25s ease;
+}
+.currency-card:hover {
+transform: translateY(-2px);
+box-shadow: 0 14px 34px rgba(0, 0, 0, 0.11);
+}
+.currency-card-top {
+display: flex;
+justify-content: space-between;
+align-items: center;
+margin-bottom: 8px;
+}
+.currency-code {
+font-weight: 700;
+font-size: 18px;
+color: #3b82f6;
+letter-spacing: 0.02em;
+}
+.currency-nominal {
+font-size: 12px;
+font-weight: 600;
+background: #f3f4f6;
+color: #6b7280;
+padding: 4px 10px;
+border-radius: 8px;
+}
+.currency-name {
+font-size: 14px;
+color: #6b7280;
+margin-bottom: 16px;
+}
+.currency-value {
+font-size: 26px;
+font-weight: 700;
+color: #111827;
+letter-spacing: -0.02em;
+}
+.currency-diff {
+display: inline-flex;
+align-items: center;
+gap: 4px;
+font-size: 13px;
+font-weight: 600;
+margin-top: 8px;
+padding: 4px 10px;
+border-radius: 8px;
+background: #f3f4f6;
+color: #6b7280;
+}
+.currency-diff.diff-up {
+background: #dcfce7;
+color: #15803d;
+}
+.currency-diff.diff-down {
+background: #fee2e2;
+color: #dc2626;
+}
+/* Dark theme for Currency */
+.app.theme-dark .currency-card {
+background-color: #1f2937;
+border-color: #374151;
+box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+}
+.app.theme-dark .currency-nominal {
+background: #374151;
+color: #d1d5db;
+}
+.app.theme-dark .currency-name {
+color: #9ca3af;
+}
+.app.theme-dark .currency-value {
+color: #f9fafb;
+}
+.app.theme-dark .currency-diff {
+background: #374151;
+color: #d1d5db;
+}
+.app.theme-dark .currency-diff.diff-up {
+background: rgba(34, 197, 94, 0.16);
+color: #4ade80;
+}
+.app.theme-dark .currency-diff.diff-down {
+background: rgba(239, 68, 68, 0.16);
+color: #f87171;
+}
+/* ================= WIDGET: WEATHER ================= */
+.weather-form {
+display: flex;
+gap: 12px;
+background: #ffffff;
+padding: 16px;
+border-radius: 20px;
+box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+margin-bottom: 24px;
+transition: background-color 0.25s ease;
+}
+.app.theme-dark .weather-form {
+background-color: #1f2937;
+box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+}
+.weather-input {
+flex: 1;
+font-size: 15px;
+padding: 12px 16px;
+border: 1px solid #d1d5db;
+border-radius: 10px;
+background-color: #f9fafb;
+color: #111827;
+outline: none;
+transition: all 0.2s ease-in-out;
+}
+.weather-input:hover {
+border-color: #9ca3af;
+}
+.weather-input:focus {
+background-color: #ffffff;
+border-color: #3b82f6;
+box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.15);
+}
+.weather-input::placeholder {
+color: #9ca3af;
+}
+.app.theme-dark .weather-input {
+background-color: #111827;
+color: #f9fafb;
+border-color: #374151;
+}
+.app.theme-dark .weather-input:focus {
+border-color: #3b82f6;
+}
+.weather-hero {
+background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+color: #ffffff;
+border-radius: 20px;
+padding: 28px 30px;
+display: flex;
+justify-content: space-between;
+align-items: center;
+box-shadow: 0 12px 30px rgba(37, 99, 235, 0.28);
+margin-bottom: 18px;
+}
+.weather-city {
+font-size: 24px;
+font-weight: 700;
+margin: 0 0 6px;
+}
+.weather-desc {
+font-size: 14px;
+opacity: 0.9;
+}
+.weather-temp {
+font-size: 54px;
+font-weight: 700;
+line-height: 1;
+letter-spacing: -0.03em;
+}
+.weather-metrics {
+display: grid;
+grid-template-columns: repeat(3, 1fr);
+gap: 16px;
+}
+.weather-metric-card {
+background: #ffffff;
+border-radius: 20px;
+padding: 20px;
+text-align: center;
+box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+transition: transform 0.2s ease, background-color 0.25s ease;
+}
+.weather-metric-card:hover {
+transform: translateY(-2px);
+}
+.weather-metric-label {
+font-size: 13px;
+color: #6b7280;
+margin-bottom: 8px;
+}
+.weather-metric-val {
+font-size: 20px;
+font-weight: 700;
+color: #111827;
+}
+.app.theme-dark .weather-metric-card {
+background-color: #1f2937;
+box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+}
+.app.theme-dark .weather-metric-label {
+color: #9ca3af;
+}
+.app.theme-dark .weather-metric-val {
+color: #f9fafb;
+}
+/* ================= RESPONSIVE ================= */
+@media (max-width: 560px) {
+.settings-avatar,
+.theme-section {
+flex-direction: column;
+align-items: flex-start;
+}
+.currency-grid {
+grid-template-columns: 1fr;
+}
+.weather-form {
+flex-direction: column;
+}
+.weather-hero {
+flex-direction: column;
+align-items: flex-start;
+gap: 16px;
+}
+.weather-metrics {
+grid-template-columns: 1fr;
+}
+}
+
+/* ================= NAVIGATION & TABS ================= */
+
+.nav,
+.header nav {
+  display: inline-flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 24px;
+  padding: 6px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.header.theme-light .nav,
+.header.theme-light nav {
+  background: #f3f4f6;
+  border-color: #e5e7eb;
+}
+
+.nav a,
+.header nav a,
+.nav-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 9px 18px;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  color: #d1d5db;
+  transition: all 0.2s ease-in-out;
+  user-select: none;
+}
+
+.header.theme-light .nav a,
+.header.theme-light nav a,
+.header.theme-light .nav-link {
+  color: #4b5563;
+}
+
+/* Наведение на пункт меню */
+.nav a:hover,
+.header nav a:hover,
+.nav-link:hover {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.header.theme-light .nav a:hover,
+.header.theme-light nav a:hover,
+.header.theme-light .nav-link:hover {
+  color: #111827;
+  background: rgba(0, 0, 0, 0.05);
+}
+
+/* Активная вкладка (автоматически добавляется классом .active у NavLink) */
+.nav a.active,
+.header nav a.active,
+.nav-link.active {
+  background: #3b82f6;
+  color: #ffffff;
+  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.35);
+}
+
+.header.theme-light .nav a.active,
+.header.theme-light nav a.active,
+.header.theme-light .nav-link.active {
+  background: #3b82f6;
+  color: #ffffff;
+  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.28);
+}
+
+/* Состояние фокуса с клавиатуры для доступности (UX) */
+.nav a:focus-visible,
+.header nav a:focus-visible,
+button:focus-visible {
+  outline: 2px solid #3b82f6;
+  outline-offset: 2px;
+}
+
+/* Адаптив меню на узких экранах */
+@media (max-width: 560px) {
+  .nav,
+  .header nav {
+    display: flex;
+    width: 100%;
   }
+
+  .nav a,
+  .header nav a,
+  .nav-link {
+    flex: 1 1 auto;
+    padding: 9px 12px;
+    font-size: 13px;
+  }
+}
+
+/* ================= HEADER & NAV (1 строка) ================= */
+
+.nav,
+.header nav {
+  display: inline-flex;
+  flex-wrap: nowrap;
+  justify-content: center;
+  gap: 6px;
+  margin-top: 24px;
+  padding: 6px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+.nav a,
+.header nav a {
+  padding: 8px 14px;
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+/* ================= MAIN PAGE (Карточки постов) ================= */
+
+.main-page h1,
+.main-page h2:first-child {
+  margin: 0 0 8px;
+  font-size: 28px;
+  letter-spacing: -0.02em;
+}
+
+.main-page > h2,
+.main-page > h3,
+.main-page > p {
+  color: #9ca3af;
+  margin: 0 0 20px;
+}
+
+.app.theme-light .main-page > h2,
+.app.theme-light .main-page > h3,
+.app.theme-light .main-page > p {
+  color: #6b7280;
+}
+
+/* Оформляем каждый пост на Main Page как отдельную карточку */
+main .post {
+  background: #ffffff;
+  border-radius: 20px;
+  padding: 24px;
+  margin-bottom: 18px;
+  border: 1px solid rgba(0, 0, 0, 0.05);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.25s ease;
+}
+
+main .post:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.12);
+}
+
+.app.theme-dark main .post {
+  background-color: #1f2937;
+  border-color: #374151;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+}
+
+/* Внутри .profile-card (на странице My page) убираем двойную карточку у постов */
+.profile-card .post {
+  background: transparent;
+  border-radius: 0;
+  padding: 24px 0;
+  margin-bottom: 0;
+  border: none;
+  border-bottom: 1px solid #e5e7eb;
+  box-shadow: none;
+}
+
+.profile-card .post:hover {
+  transform: none;
+  box-shadow: none;
+}
+
+.app.theme-dark .profile-card .post {
+  background: transparent;
+  border-bottom-color: #374151;
+  box-shadow: none;
+}
+
+.profile-card .post:last-of-type {
+  border-bottom: none;
+}
+
+/* ================= КНОПКА «УДАЛИТЬ ВСЕ ПОСТЫ» ================= */
+
+.profile-card > button,
+.profile-card .delete-all-btn,
+button[class*="delete"],
+button[class*="clear"] {
+  margin-top: 20px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 18px;
+  font-size: 14px;
+  font-weight: 600;
+  border-radius: 10px;
+  border: 1px solid rgba(239, 68, 68, 0.35);
+  background: rgba(239, 68, 68, 0.12);
+  color: #dc2626;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.profile-card > button:hover,
+.profile-card .delete-all-btn:hover,
+button[class*="delete"]:hover,
+button[class*="clear"]:hover {
+  background: rgba(239, 68, 68, 0.22);
+  transform: translateY(-1px);
+}
+
+.app.theme-dark .profile-card > button,
+.app.theme-dark .profile-card .delete-all-btn,
+.app.theme-dark button[class*="delete"],
+.app.theme-dark button[class*="clear"] {
+  background: rgba(239, 68, 68, 0.15);
+  border-color: rgba(248, 113, 113, 0.3);
+  color: #f87171;
+}
+
+.app.theme-dark .profile-card > button:hover,
+.app.theme-dark .profile-card .delete-all-btn:hover,
+.app.theme-dark button[class*="delete"]:hover,
+.app.theme-dark button[class*="clear"]:hover {
+  background: rgba(239, 68, 68, 0.25);
+}
+
+/* ================= SETTINGS PAGE (Улучшение контраста) ================= */
+
+.settings-page h1,
+.settings-page .page-title {
+  margin: 0 0 24px;
+  font-size: 28px;
+  letter-spacing: -0.02em;
+}
+
+.settings-section {
+  border: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.app.theme-dark .settings-section {
+  border: 1px solid #374151;
+}
+
+
+/* ================= ABOUT PAGE ================= */
+
+.about-page,
+main > section:not(.currency-page):not(.weather-page):not(.settings-page):not(.main-page),
+main > div:not(.profile-card):not(.settings-page):not(.main-page):not(.currency-page):not(.weather-page) {
+  background: #ffffff;
+  border-radius: 20px;
+  padding: 32px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+  border: 1px solid rgba(0, 0, 0, 0.05);
+  transition: background-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.app.theme-dark .about-page,
+.app.theme-dark main > section:not(.currency-page):not(.weather-page):not(.settings-page):not(.main-page),
+.app.theme-dark main > div:not(.profile-card):not(.settings-page):not(.main-page):not(.currency-page):not(.weather-page) {
+  background-color: #1f2937;
+  border-color: #374151;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+}
+
+/* Заголовок «О нашей компании» */
+.about-page h1,
+.about-page h2:first-child,
+main > section:not(.currency-page):not(.weather-page):not(.settings-page):not(.main-page) h1,
+main > section:not(.currency-page):not(.weather-page):not(.settings-page):not(.main-page) h2:first-child,
+main > div:not(.profile-card):not(.settings-page):not(.main-page):not(.currency-page):not(.weather-page) h1,
+main > div:not(.profile-card):not(.settings-page):not(.main-page):not(.currency-page):not(.weather-page) h2:first-child {
+  margin: 0 0 8px;
+  font-size: 28px;
+  letter-spacing: -0.02em;
+}
+
+/* Подзаголовок под главным заголовком */
+.about-page > p:first-of-type,
+main > section:not(.currency-page):not(.weather-page):not(.settings-page):not(.main-page) > p:first-of-type,
+main > div:not(.profile-card):not(.settings-page):not(.main-page):not(.currency-page):not(.weather-page) > p:first-of-type {
+  display: inline-block;
+  margin: 0 0 24px;
+  padding: 6px 12px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  background: rgba(59, 130, 246, 0.12);
+  color: #2563eb;
+}
+
+.app.theme-dark .about-page > p:first-of-type,
+.app.theme-dark main > section:not(.currency-page):not(.weather-page):not(.settings-page):not(.main-page) > p:first-of-type,
+.app.theme-dark main > div:not(.profile-card):not(.settings-page):not(.main-page):not(.currency-page):not(.weather-page) > p:first-of-type {
+  background: rgba(59, 130, 246, 0.18);
+  color: #60a5fa;
+}
+
+/* Подзаголовок «Кто мы такие?» */
+.about-page h2:not(:first-child),
+.about-page h3,
+main > section:not(.currency-page):not(.weather-page):not(.settings-page):not(.main-page) h2:not(:first-child),
+main > section:not(.currency-page):not(.weather-page):not(.settings-page):not(.main-page) h3,
+main > div:not(.profile-card):not(.settings-page):not(.main-page):not(.currency-page):not(.weather-page) h2:not(:first-child),
+main > div:not(.profile-card):not(.settings-page):not(.main-page):not(.currency-page):not(.weather-page) h3 {
+  margin: 0 0 12px;
+  padding-top: 22px;
+  border-top: 1px solid #e5e7eb;
+  font-size: 20px;
+}
+
+.app.theme-dark .about-page h2:not(:first-child),
+.app.theme-dark .about-page h3,
+.app.theme-dark main > section:not(.currency-page):not(.weather-page):not(.settings-page):not(.main-page) h2:not(:first-child),
+.app.theme-dark main > section:not(.currency-page):not(.weather-page):not(.settings-page):not(.main-page) h3,
+.app.theme-dark main > div:not(.profile-card):not(.settings-page):not(.main-page):not(.currency-page):not(.weather-page) h2:not(:first-child),
+.app.theme-dark main > div:not(.profile-card):not(.settings-page):not(.main-page):not(.currency-page):not(.weather-page) h3 {
+  border-top-color: #374151;
+}
+
+/* Основной текст описания */
+.about-page p:not(:first-of-type),
+main > section:not(.currency-page):not(.weather-page):not(.settings-page):not(.main-page) p:not(:first-of-type),
+main > div:not(.profile-card):not(.settings-page):not(.main-page):not(.currency-page):not(.weather-page) p:not(:first-of-type) {
+  margin: 0 0 14px;
+  line-height: 1.7;
+  font-size: 15px;
+  color: #4b5563;
+}
+
+.app.theme-dark .about-page p:not(:first-of-type),
+.app.theme-dark main > section:not(.currency-page):not(.weather-page):not(.settings-page):not(.main-page) p:not(:first-of-type),
+.app.theme-dark main > div:not(.profile-card):not(.settings-page):not(.main-page):not(.currency-page):not(.weather-page) p:not(:first-of-type) {
+  color: #d1d5db;
 }
