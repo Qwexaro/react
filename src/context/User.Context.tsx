@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useState, useEffect } from "react";
+import React, { createContext, useContext, useState, useEffect, useMemo } from "react";
 import type { UserContextType } from "./interfaces/User.Context.Type.js";
 
 const UserContext = createContext<UserContextType | undefined>(undefined);
@@ -14,6 +14,11 @@ export const UserProvider = ({ children }: { children: React.ReactNode }): React
     const [avatar, setAvatar] = useState<string>(() => {
         return localStorage.getItem(USER_AVATAR_KEY) || "";
     });
+
+    const userId = useMemo(() => {
+        const normalized = userName.trim().toLowerCase();
+        return normalized ? `user_${normalized}` : "user_guest";
+    }, [userName]);
 
     useEffect(() => {
         localStorage.setItem(USER_NAME_KEY, userName);
@@ -32,7 +37,7 @@ export const UserProvider = ({ children }: { children: React.ReactNode }): React
     }, [avatar]);
 
     return (
-        <UserContext.Provider value={{ userName, setUserName, avatar, setAvatar }}>
+        <UserContext.Provider value={{ userId, userName, setUserName, avatar, setAvatar }}>
             {children}
         </UserContext.Provider>
     );
