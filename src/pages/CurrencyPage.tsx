@@ -1,30 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { RefreshCw } from "lucide-react";
-
-interface CBRValuteItem {
-  ID: string;
-  NumCode: string;
-  CharCode: string;
-  Nominal: number;
-  Name: string;
-  Value: number;
-  Previous: number;
-}
-
-interface CBRResponse {
-  Date: string;
-  PreviousDate: string;
-  PreviousURL: string;
-  Timestamp: string;
-  Valute: Record<string, CBRValuteItem>;
-}
-
-interface CurrencyCardData {
-  code: string;
-  name: string;
-  value: number;
-  previous: number;
-}
+import type { CBRResponse } from "../context/interfaces/CBR.Response.js";
+import type { CurrencyCardData } from "../context/interfaces/Currency.Card.Data.js";
 
 const TARGET_CODES = ["USD", "EUR", "GBP", "CNY"];
 

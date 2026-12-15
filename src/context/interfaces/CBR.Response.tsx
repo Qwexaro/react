@@ -5,5 +5,5 @@ export interface CBRResponse {
     PreviousDate: string;
     PreviousURL: string;
     Timestamp: string;
-    Valute: Record<string, CBRValuteItem | undefined>;
+    Valute: Record<string, CBRValuteItem>;
 }
