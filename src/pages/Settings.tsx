@@ -111,7 +111,6 @@ export default function Settings(): React.JSX.Element {
         </p>
       </div>
 
-      {/* Блок имени и аватара */}
       <div className="liquid-glass mb-6 rounded-3xl p-6 sm:p-8">
         <form
           onSubmit={handleRequestNameChange}
@@ -191,7 +190,6 @@ export default function Settings(): React.JSX.Element {
           )}
         </form>
 
-        {/* Динамическая смена фото профиля */}
         <div className="flex flex-col items-start gap-5 pt-6 sm:flex-row sm:items-center">
           <div className="relative">
             {avatar ? (

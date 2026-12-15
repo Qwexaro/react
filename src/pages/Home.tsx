@@ -71,7 +71,6 @@ export default function Home(): React.JSX.Element {
         </span>
       </div>
 
-      {/* Стеклянная панель поиска, сортировки и вкладок */}
       <div className="liquid-glass mb-6 space-y-4 rounded-3xl p-5">
         <div className="flex flex-col gap-3 sm:flex-row">
           <div className="relative flex-1">
@@ -132,7 +131,6 @@ export default function Home(): React.JSX.Element {
           </div>
         </div>
 
-        {/* Вкладки с плавным скользящим выделением */}
         <div
           ref={tabsContainerRef}
           className="relative inline-flex flex-wrap gap-1.5 rounded-2xl border border-slate-300/80 bg-slate-200/75 p-1.5 dark:border-white/12 dark:bg-slate-950/70"
@@ -160,8 +158,8 @@ export default function Home(): React.JSX.Element {
                 type="button"
                 onClick={() => setActiveTab(tab.id)}
                 className={`relative z-10 rounded-xl px-3.5 py-1.5 text-xs font-semibold transition-colors duration-200 ${isActive
-                    ? "text-white"
-                    : "text-slate-700 hover:text-slate-950 dark:text-slate-300 dark:hover:text-white"
+                  ? "text-white"
+                  : "text-slate-700 hover:text-slate-950 dark:text-slate-300 dark:hover:text-white"
                   }`}
               >
                 {tab.label}
@@ -171,7 +169,6 @@ export default function Home(): React.JSX.Element {
         </div>
       </div>
 
-      {/* Лента */}
       <div className="space-y-4">
         {visiblePosts.length > 0 ? (
           visiblePosts.map((post) => (
